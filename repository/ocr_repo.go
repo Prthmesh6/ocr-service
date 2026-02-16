@@ -1,7 +1,9 @@
 package repository
 
 import (
+	"fmt"
 	"os/exec"
+	"strings"
 )
 
 // OCRRepository defines interface for OCR engine
@@ -17,18 +19,19 @@ func NewTesseractRepository() OCRRepository {
 	return &TesseractRepository{}
 }
 
-// ExtractText calls system tesseract command
 func (t *TesseractRepository) ExtractText(filePath string) (string, error) {
 
-	// Create command: tesseract input.png stdout
 	cmd := exec.Command("tesseract", filePath, "stdout")
 
-	// Execute command and capture output
-	output, err := cmd.Output()
-	if err != nil {
-		return "", err
+	output, err := cmd.CombinedOutput()
+
+	text := string(output)
+
+	// If we got some text, return it even if err != nil
+	if len(strings.TrimSpace(text)) > 0 {
+		return text, nil
 	}
 
-	// Convert byte output to string
-	return string(output), nil
+	// Only fail if truly no output
+	return "", fmt.Errorf("OCR command failed: %v | Output: %s", err, text)
 }

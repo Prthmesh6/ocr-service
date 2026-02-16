@@ -27,8 +27,9 @@ func main() {
 	registry.Register("PAN_CARD", &service.PANExtractor{})
 	registry.Register("AADHAAR_CARD", &service.AadhaarExtractor{})
 
-	// Initialize service with registry
-	ocrService := service.NewOCRService(repo, registry)
+	llmClient := service.NewOllamaClient()
+
+	ocrService := service.NewOCRService(repo, registry, llmClient)
 
 	// Register HTTP endpoint
 	http.HandleFunc("/ocr", func(w http.ResponseWriter, r *http.Request) {
