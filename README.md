@@ -124,9 +124,9 @@ curl -X POST -F "file=@your_image.png" http://localhost:8080/ocr
 {
   "document_type": "UAN_CARD",
   "extracted_fields": {
-    "uan_number": "101744360141",
-    "name": "PRATHMESH PRASHANT PATIL",
-    "father_name": "PRASHANT PATIL",
+    "uan_number": "********",
+    "name": "PRATHMESH PATIL",
+    "father_name": "**********",
     "printed_on": "12.04.2024"
   },
   "confidence_score": 1
